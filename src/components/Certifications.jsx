@@ -5,24 +5,28 @@ import ScrollReveal from './ScrollReveal.jsx';
 import hackhazardsImg from '../img/Hackhazards.png';
 import bconImg from '../img/bcon campus ambes.png';
 import codevedaImg from '../img/codeveda.png';
+import gyaanshrotImg from '../img/gyaanshrot.png';
 import hackChillImg from '../img/hack&chill.png';
 import iitdAmbassadorImg from '../img/iitd campus ambes.png';
 import logicrushImg from '../img/logicrush.png';
 import lorIitdImg from '../img/lor iitd.png';
 import offerletterImg from '../img/offerletter.png';
+import wordttoworthImg from '../img/wordttoworth.png';
 
 export default function Certifications() {
   const [selectedCert, setSelectedCert] = useState(null);
 
-  // Lock background body scroll when certificate modal popup is active
+  // Lock background body scroll when certificate modal popup is active and restore on close
   useEffect(() => {
     if (selectedCert) {
       document.body.style.overflow = 'hidden';
     } else {
-      document.body.style.overflow = '';
+      document.body.style.overflow = 'auto';
+      document.body.style.overflowY = 'auto';
     }
     return () => {
-      document.body.style.overflow = '';
+      document.body.style.overflow = 'auto';
+      document.body.style.overflowY = 'auto';
     };
   }, [selectedCert]);
 
@@ -99,6 +103,16 @@ export default function Certifications() {
     },
     {
       id: 8,
+      title: 'Project Management Internship Certificate (Gyaanshrot NGO)',
+      certImage: gyaanshrotImg,
+      icon: 'fa-solid fa-people-roof',
+      iconColor: 'text-cyan-400',
+      bgGradient: 'from-cyan-950/90 via-teal-900/50 to-slate-950',
+      glowColor: 'hover:border-cyan-500/70 hover:shadow-[0_15px_30px_rgba(6,182,212,0.35)]',
+      variant: 'lift',
+    },
+    {
+      id: 9,
       title: 'Web Developer Internship Offer Letter (Sanekt Software Solutions)',
       certImage: offerletterImg,
       icon: 'fa-solid fa-file-signature',
@@ -108,17 +122,17 @@ export default function Certifications() {
       variant: 'flip',
     },
     {
-      id: 9,
-      title: 'Full Stack MERN Web Development Certificate',
-      certImage: null,
-      icon: 'fa-solid fa-layer-group',
-      iconColor: 'text-blue-400',
-      bgGradient: 'from-blue-950/90 via-indigo-900/50 to-slate-950',
-      glowColor: 'hover:border-blue-500/70 hover:shadow-[0_15px_30px_rgba(59,130,246,0.35)]',
+      id: 10,
+      title: 'Words To Worth Certificate of Appreciation',
+      certImage: wordttoworthImg,
+      icon: 'fa-solid fa-award',
+      iconColor: 'text-[#a855f7]',
+      bgGradient: 'from-purple-950/90 via-pink-900/50 to-slate-950',
+      glowColor: 'hover:border-[#a855f7]/70 hover:shadow-[0_15px_30px_rgba(168,85,247,0.35)]',
       variant: 'lift',
     },
     {
-      id: 10,
+      id: 11,
       title: 'React.js & Frontend Architecture Certificate',
       certImage: null,
       icon: 'fa-brands fa-react',
@@ -205,8 +219,14 @@ export default function Certifications() {
 
       {/* CERTIFICATE IMAGE PREVIEW POPUP MODAL */}
       {selectedCert && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#0a0a0f] backdrop-blur-3xl animate-fadeIn">
-          <div className="relative w-full max-w-4xl bg-[#0d0d16] border border-[#a855f7]/40 rounded-3xl overflow-hidden shadow-[0_25px_60px_rgba(0,0,0,0.9)] flex flex-col max-h-[92vh]">
+        <div
+          onClick={() => setSelectedCert(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/75 backdrop-blur-md animate-fadeIn cursor-pointer"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-4xl bg-[#0d0d16] border border-[#a855f7]/40 rounded-3xl overflow-hidden shadow-[0_25px_60px_rgba(0,0,0,0.9)] flex flex-col max-h-[92vh] cursor-default"
+          >
             
             {/* MODAL HEADER */}
             <div className={`p-6 ${selectedCert.bgGradient} border-b border-white/10 relative flex items-center justify-between text-white shrink-0`}>
@@ -231,13 +251,13 @@ export default function Certifications() {
             </div>
 
             {/* MODAL CERTIFICATE IMAGE PREVIEW DISPLAY */}
-            <div className="p-6 sm:p-8 flex flex-col items-center justify-center space-y-6 overflow-y-auto">
+            <div className="p-4 sm:p-6 flex flex-col items-center justify-start space-y-4 overflow-y-auto flex-1 custom-modal-scrollbar">
               {selectedCert.certImage ? (
-                <div className="w-full flex justify-center p-3 rounded-2xl bg-black/50 border border-white/10 shadow-2xl">
+                <div className="w-full flex justify-center p-2 sm:p-3 rounded-2xl bg-black/50 border border-white/10 shadow-2xl">
                   <img
                     src={selectedCert.certImage}
                     alt={selectedCert.title}
-                    className="max-h-[68vh] w-auto object-contain rounded-xl border border-white/20 filter drop-shadow-[0_15px_35px_rgba(0,0,0,0.9)]"
+                    className="max-h-[58vh] sm:max-h-[64vh] w-auto max-w-full object-contain rounded-xl border border-white/20 filter drop-shadow-[0_15px_35px_rgba(0,0,0,0.9)]"
                   />
                 </div>
               ) : (

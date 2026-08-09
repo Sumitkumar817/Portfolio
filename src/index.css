@@ -108,3 +108,30 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #7c3aed;
 }
+
+/* Styled Scrollbar for Popup Certificate Modals */
+.custom-modal-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #a855f7 #141424;
+}
+
+.custom-modal-scrollbar::-webkit-scrollbar {
+  width: 9px;
+}
+
+.custom-modal-scrollbar::-webkit-scrollbar-track {
+  background: rgba(20, 20, 36, 0.8);
+  border-radius: 8px;
+  margin: 6px 0;
+}
+
+.custom-modal-scrollbar::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #7c3aed 0%, #a855f7 100%);
+  border-radius: 8px;
+  border: 2px solid rgba(20, 20, 36, 0.8);
+}
+
+.custom-modal-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #a855f7 0%, #c084fc 100%);
+}
+

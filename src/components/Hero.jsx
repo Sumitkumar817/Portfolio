@@ -78,7 +78,7 @@ export default function Hero() {
             <i className="fa-brands fa-twitter"></i>
           </a>
           <a
-            href="mailto:sumitkumar12701@gmail.com"
+            href="mailto:sumit.geekroom@gmail.com"
             title="Email"
             className="w-11 h-11 rounded-xl border border-white/10 bg-white/[0.04] text-[#9ca3af] hover:text-[#a855f7] hover:border-[#a855f7] hover:bg-[#7c3aed]/15 flex items-center justify-center text-lg transition-all duration-300 hover:-translate-y-1 hover:-rotate-6 shadow-md"
           >
@@ -107,21 +107,12 @@ export default function Hero() {
               className="relative z-10 w-full object-contain filter drop-shadow-[0_15px_30px_rgba(0,0,0,0.7)] drop-shadow-[0_0_25px_rgba(168,85,247,0.5)] animate-float-person"
             />
 
-            {/* FLOATING 3D WIDGET 1: Experience */}
-            <div className="absolute -top-4 -left-6 z-30 bg-[#0a0a0f]/90 border border-[#a855f7]/40 px-3.5 py-2 rounded-2xl backdrop-blur-md shadow-[0_10px_25px_rgba(0,0,0,0.5)] flex items-center gap-2.5 animate-bounce hover:scale-110 transition-transform">
-              <span className="w-8 h-8 rounded-xl bg-[#7c3aed]/20 text-[#a855f7] flex items-center justify-center text-sm font-bold">⚡</span>
-              <div>
-                <p className="text-[0.65rem] text-[#9ca3af] uppercase font-semibold">Experience</p>
-                <p className="text-xs font-extrabold text-[#f1f1f1]">2+ Years</p>
-              </div>
-            </div>
-
-            {/* FLOATING 3D WIDGET 2: Role */}
+            {/* FLOATING 3D WIDGET: Role */}
             <div className="absolute -bottom-4 -right-6 z-30 bg-[#0a0a0f]/90 border border-[#a855f7]/40 px-4 py-2.5 rounded-2xl backdrop-blur-md shadow-[0_10px_25px_rgba(0,0,0,0.5)] flex items-center gap-2.5 hover:scale-110 transition-transform">
               <span className="w-8 h-8 rounded-xl bg-[#22c55e]/20 text-[#22c55e] flex items-center justify-center text-sm font-bold">🚀</span>
               <div>
                 <p className="text-[0.65rem] text-[#9ca3af] uppercase font-semibold">Focus</p>
-                <p className="text-xs font-extrabold text-[#f1f1f1]">Full Stack Dev</p>
+                <p className="text-xs font-extrabold text-[#f1f1f1]">MERN Stack Dev</p>
               </div>
             </div>
 

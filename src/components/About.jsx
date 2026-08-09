@@ -8,7 +8,7 @@ export default function About() {
   const statCards = [
     { title: '6+', label: 'Featured Projects', variant: 'lift', glow: 'hover:shadow-[0_15px_30px_rgba(124,58,237,0.3)]', direction: 'left', delay: 0 },
     { title: '2', label: 'Hackathons Led', variant: 'twist', glow: 'hover:shadow-[0_15px_30px_rgba(168,85,247,0.3)]', direction: 'right', delay: 100 },
-    { title: '1', label: 'Web Internship', variant: 'float', glow: 'hover:shadow-[0_15px_30px_rgba(99,102,241,0.3)]', direction: 'left', delay: 200 },
+    { title: '2', label: 'Internships', variant: 'float', glow: 'hover:shadow-[0_15px_30px_rgba(99,102,241,0.3)]', direction: 'left', delay: 200 },
     { title: '9.1', label: 'B.Tech CGPA', variant: 'flip', glow: 'hover:shadow-[0_15px_30px_rgba(34,197,94,0.3)]', direction: 'right', delay: 300 },
   ];
 
@@ -27,7 +27,7 @@ export default function About() {
           </h2>
 
           <p className="mt-6 text-[#9ca3af] text-base sm:text-lg leading-relaxed">
-            I'm a Full Stack Web Developer (MERN Stack) with experience building production-grade web applications, real-time tracking engines, and AI frontend interfaces. Web Developer Intern at Sanket Software Solutions and Lead Organizer of LogicRush &amp; CodeVeda 2.0 hackathons.
+            I'm a Full Stack Web Developer (MERN Stack) with experience building production-grade web applications, real-time tracking engines, and AI frontend interfaces. Web Developer Intern at Sanket Software Solutions, Project Management Intern at Gyaanshrot NGO, and Lead Organizer of LogicRush &amp; CodeVeda 2.0 hackathons.
           </p>
 
           <p className="mt-4 text-[#9ca3af] text-base leading-relaxed">
@@ -206,17 +206,17 @@ export default function About() {
 
               {/* TAB CONTENT 3: LEADERSHIP & ACHIEVEMENTS */}
               {activeTab === 'certs' && (
-                <div className="p-6 space-y-5 animate-fadeIn preserve-3d">
+                <div className="p-6 space-y-4 animate-fadeIn preserve-3d">
 
                   <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-[#a855f7]/40 transition-colors">
                     <div className="flex items-center justify-between">
-                      <h4 className="text-sm font-bold text-[#f1f1f1]">Hackathon Lead Organizer</h4>
-                      <span className="text-[0.7rem] font-bold text-[#a855f7] bg-[#7c3aed]/15 border border-[#a855f7]/40 px-2.5 py-0.5 rounded-full">
-                        LogicRush &amp; CodeVeda 2.0
+                      <h4 className="text-sm font-bold text-[#f1f1f1]">Project Management Intern</h4>
+                      <span className="text-[0.7rem] font-bold text-cyan-400 bg-cyan-500/15 border border-cyan-500/40 px-2.5 py-0.5 rounded-full">
+                        Gyaanshrot NGO
                       </span>
                     </div>
                     <p className="text-xs text-[#9ca3af] mt-1.5 leading-relaxed">
-                      Lead organizer of 2 major hackathons managing event logistics, problem statement design, code evaluation, and mentoring.
+                      Project Management Intern at Gyaanshrot NGO managing initiative planning, team workflows, and community programs.
                     </p>
                   </div>
 
@@ -232,15 +232,15 @@ export default function About() {
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-blue-500/40 transition-colors">
+                  <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-[#a855f7]/40 transition-colors">
                     <div className="flex items-center justify-between">
-                      <h4 className="text-sm font-bold text-[#f1f1f1]">Full Stack Web Architecture</h4>
-                      <span className="text-[0.7rem] font-bold text-blue-400 bg-blue-500/15 border border-blue-500/40 px-2.5 py-0.5 rounded-full">
-                        MERN &amp; Real-time Systems
+                      <h4 className="text-sm font-bold text-[#f1f1f1]">Hackathon Lead Organizer</h4>
+                      <span className="text-[0.7rem] font-bold text-[#a855f7] bg-[#7c3aed]/15 border border-[#a855f7]/40 px-2.5 py-0.5 rounded-full">
+                        LogicRush &amp; CodeVeda 2.0
                       </span>
                     </div>
                     <p className="text-xs text-[#9ca3af] mt-1.5 leading-relaxed">
-                      Developed 6+ full-stack projects including Eco AI, DhruvTara SOS Platform, MERN CMS, and Socket.IO live location tracking.
+                      Lead organizer of 2 major hackathons managing event logistics, problem statement design, code evaluation, and mentoring.
                     </p>
                   </div>
 

@@ -8,19 +8,51 @@ export default function Contact({ onShowToast }) {
     email: '',
     message: '',
   });
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
       onShowToast('Please fill in all fields before sending.');
       return;
     }
-    onShowToast('Message sent successfully! 🎉');
-    setFormData({ name: '', email: '', message: '' });
+
+    setIsSubmitting(true);
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/sumit.geekroom@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+          _subject: `New Portfolio Message from ${formData.name}`,
+          _template: 'table',
+        }),
+      });
+
+      if (response.ok) {
+        onShowToast('Message sent to sumitkumar12701@gmail.com! 🎉');
+        setFormData({ name: '', email: '', message: '' });
+      } else {
+        window.location.href = `mailto:sumit.geekroom@gmail.com?subject=${encodeURIComponent(`Portfolio Message from ${formData.name}`)}&body=${encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`)}`;
+        onShowToast('Opening email client to send message... ✉️');
+        setFormData({ name: '', email: '', message: '' });
+      }
+    } catch (err) {
+      window.location.href = `mailto:sumit.geekroom@gmail.com?subject=${encodeURIComponent(`Portfolio Message from ${formData.name}`)}&body=${encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`)}`;
+      onShowToast('Opening email client to send message... ✉️');
+      setFormData({ name: '', email: '', message: '' });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -53,6 +85,7 @@ export default function Contact({ onShowToast }) {
                       value={formData.name}
                       onChange={handleChange}
                       placeholder="Sumit Kumar"
+                      required
                       className="w-full bg-white/[0.04] border border-white/10 rounded-xl px-4 py-3.5 text-sm text-[#f1f1f1] placeholder-gray-500 focus:outline-none focus:border-[#a855f7] focus:bg-white/[0.07] transition-all duration-300"
                     />
                   </div>
@@ -67,6 +100,7 @@ export default function Contact({ onShowToast }) {
                       value={formData.email}
                       onChange={handleChange}
                       placeholder="sumit@example.com"
+                      required
                       className="w-full bg-white/[0.04] border border-white/10 rounded-xl px-4 py-3.5 text-sm text-[#f1f1f1] placeholder-gray-500 focus:outline-none focus:border-[#a855f7] focus:bg-white/[0.07] transition-all duration-300"
                     />
                   </div>
@@ -82,6 +116,7 @@ export default function Contact({ onShowToast }) {
                     value={formData.message}
                     onChange={handleChange}
                     placeholder="Hi Sumit, I'd like to discuss a project..."
+                    required
                     className="w-full bg-white/[0.04] border border-white/10 rounded-xl px-4 py-3.5 text-sm text-[#f1f1f1] placeholder-gray-500 focus:outline-none focus:border-[#a855f7] focus:bg-white/[0.07] transition-all duration-300 resize-none"
                   ></textarea>
                 </div>
@@ -89,9 +124,18 @@ export default function Contact({ onShowToast }) {
                 <div className="translate-z-30">
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-2.5 px-8 py-4 bg-gradient-to-r from-[#7c3aed] to-[#a855f7] hover:from-[#a855f7] hover:to-[#7c3aed] text-white font-semibold text-sm rounded-xl transition-all duration-300 shadow-[0_10px_25px_rgba(124,58,237,0.4)] hover:shadow-[0_15px_35px_rgba(168,85,247,0.6)] hover:-translate-y-1 cursor-pointer"
+                    disabled={isSubmitting}
+                    className="inline-flex items-center gap-2.5 px-8 py-4 bg-gradient-to-r from-[#7c3aed] to-[#a855f7] hover:from-[#a855f7] hover:to-[#7c3aed] text-white font-semibold text-sm rounded-xl transition-all duration-300 shadow-[0_10px_25px_rgba(124,58,237,0.4)] hover:shadow-[0_15px_35px_rgba(168,85,247,0.6)] hover:-translate-y-1 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                   >
-                    Send Message <i className="fa-regular fa-paper-plane text-xs"></i>
+                    {isSubmitting ? (
+                      <>
+                        Sending... <i className="fa-solid fa-spinner animate-spin text-xs"></i>
+                      </>
+                    ) : (
+                      <>
+                        Send Message <i className="fa-regular fa-paper-plane text-xs"></i>
+                      </>
+                    )}
                   </button>
                 </div>
               </form>
@@ -110,8 +154,8 @@ export default function Contact({ onShowToast }) {
                 </div>
                 <div>
                   <span className="text-xs text-[#9ca3af] font-medium block">Email</span>
-                  <a href="mailto:sumitkumar12701@gmail.com" className="text-sm font-semibold text-[#f1f1f1] hover:text-[#a855f7] transition-colors">
-                    sumitkumar12701@gmail.com
+                  <a href="mailto:sumit.geekroom@gmail.com" className="text-sm font-semibold text-[#f1f1f1] hover:text-[#a855f7] transition-colors">
+                    sumit.geekroom@gmail.com
                   </a>
                 </div>
               </div>
@@ -123,7 +167,7 @@ export default function Contact({ onShowToast }) {
                 <div>
                   <span className="text-xs text-[#9ca3af] font-medium block">Phone</span>
                   <span className="text-sm font-semibold text-[#f1f1f1]">
-                    +91 12345 67890
+                     +91 8920575456
                   </span>
                 </div>
               </div>
@@ -175,7 +219,7 @@ export default function Contact({ onShowToast }) {
                   <i className="fa-brands fa-twitter text-base"></i>
                 </a>
                 <a
-                  href="mailto:sumitkumar12701@gmail.com"
+                  href="mailto:sumit.geekroom@gmail.com"
                   className="w-10 h-10 rounded-xl border border-white/10 bg-white/[0.04] text-[#9ca3af] hover:text-[#a855f7] hover:border-[#a855f7] flex items-center justify-center transition-all duration-300 hover:-translate-y-1 hover:-rotate-6 shadow-md"
                 >
                   <i className="fa-regular fa-envelope text-base"></i>

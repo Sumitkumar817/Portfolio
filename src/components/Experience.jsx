@@ -14,13 +14,22 @@ export default function Experience() {
       direction: 'left',
     },
     {
+      role: 'Project Management Intern',
+      company: 'Gyaanshrot NGO',
+      badge: 'Internship Certificate',
+      badgeColor: 'bg-cyan-500/15 border-cyan-500/40 text-cyan-400',
+      description: 'Served as Project Management Intern at Gyaanshrot NGO. Oversaw initiative planning, cross-functional team coordination, community project timelines, and operational workflow execution for social impact programs.',
+      skills: ['Project Management', 'Team Leadership', 'Agile Operations', 'Resource Planning', 'Community Outreach'],
+      direction: 'right',
+    },
+    {
       role: 'Hackathon Organizer & Event Lead',
       company: 'LogicRush & CodeVeda 2.0 Hackathons',
       badge: 'Hackathon Lead',
       badgeColor: 'bg-[#7c3aed]/15 border-[#a855f7]/40 text-[#a855f7]',
       description: 'Successfully organized and managed 2 major technical hackathons — LogicRush and CodeVeda 2.0. Led event logistics, problem statement curation, technical mentoring for participants, platform setups, and project evaluation.',
       skills: ['Event Management', 'Problem Solving', 'Technical Leadership', 'Mentoring'],
-      direction: 'right',
+      direction: 'left',
     },
   ];
 
@@ -46,7 +55,7 @@ export default function Experience() {
             <TiltCard maxTilt={10}>
               <div className="border border-white/10 p-6 sm:p-7 rounded-2xl bg-white/[0.03] backdrop-blur-md hover:border-[#a855f7]/60 hover:bg-white/[0.05] transition-all duration-300 shadow-xl preserve-3d group">
                 
-                {/* CARD HEADER WITH TYPE BADGE (ALIGNED TO RIGHT SIDE) */}
+                {/* CARD HEADER WITH TYPE BADGE */}
                 <div className="flex items-center justify-end gap-3 flex-wrap translate-z-10">
                   <span className={`text-[0.7rem] font-bold px-3 py-1 rounded-full border ${exp.badgeColor} ml-auto`}>
                     {exp.badge}

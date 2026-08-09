@@ -59,6 +59,14 @@ export default function About() {
               <i className="fa-brands fa-linkedin text-base"></i> View LinkedIn Profile
             </a>
             <a
+              href="https://drive.google.com/file/d/13CUQ3ofWb7deoGt_apYFFd7ANIFyfpUv/view?usp=drivesdk"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-3.5 border border-white/20 hover:border-[#a855f7] bg-white/[0.03] hover:bg-[#7c3aed]/10 text-white font-semibold text-sm rounded-xl transition-all duration-300 cursor-pointer"
+            >
+              <i className="fa-solid fa-file-arrow-down text-[#a855f7] text-sm"></i> Download Resume
+            </a>
+            <a
               href="#skills"
               className="inline-flex items-center gap-2 px-5 py-3.5 border border-white/20 hover:border-[#a855f7] bg-white/[0.03] hover:bg-[#7c3aed]/10 text-white font-semibold text-sm rounded-xl transition-all duration-300 cursor-pointer"
             >

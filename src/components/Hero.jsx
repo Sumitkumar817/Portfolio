@@ -43,6 +43,14 @@ export default function Hero() {
             View My Work <i className="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
           </a>
           <a
+            href="https://drive.google.com/file/d/13CUQ3ofWb7deoGt_apYFFd7ANIFyfpUv/view?usp=drivesdk"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-white/[0.03] border border-[#a855f7]/40 hover:border-[#a855f7] hover:bg-[#7c3aed]/15 text-[#f1f1f1] rounded-xl font-semibold text-sm transition-all duration-300 hover:-translate-y-1 backdrop-blur-md cursor-pointer shadow-md"
+          >
+            Download Resume <i className="fa-solid fa-file-arrow-down text-xs text-[#a855f7]"></i>
+          </a>
+          <a
             href="#contact"
             className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-white/[0.03] border border-white/20 hover:border-[#a855f7] hover:bg-[#7c3aed]/10 text-[#f1f1f1] rounded-xl font-semibold text-sm transition-all duration-300 hover:-translate-y-1 backdrop-blur-md cursor-pointer"
           >

@@ -24,7 +24,8 @@ export default function App() {
   };
 
   const handleDownloadCV = () => {
-    showToastNotification("Downloading Sumit Kumar's CV... 📄");
+    showToastNotification("Opening Sumit Kumar's Resume... 📄");
+    window.open("https://drive.google.com/file/d/13CUQ3ofWb7deoGt_apYFFd7ANIFyfpUv/view?usp=drivesdk", "_blank", "noopener,noreferrer");
   };
 
   // Scroll section active state observer

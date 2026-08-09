@@ -1,7 +1,7 @@
 import React from 'react';
 import TiltCard from './TiltCard.jsx';
 import ScrollReveal from './ScrollReveal.jsx';
-import profileImg from '../../../image-removebg-preview.png';
+import profileImg from '../img/profile.png';
 
 export default function Hero() {
   return (
